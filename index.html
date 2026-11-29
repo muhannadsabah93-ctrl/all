@@ -141,11 +141,6 @@
             justify-content: center;
             padding: 10px;
         }
-
-        /* Fullscreen Section View Styling */
-        #sectionView {
-            transition: opacity 0.25s ease;
-        }
     </style>
 </head>
 <body class="flex flex-col min-h-screen justify-between">
@@ -207,12 +202,12 @@
 
                                 <!-- Buttons for Section URLs -->
                                 <div class="mt-auto w-full space-y-2">
-                                    <button onclick="openSection('https://muhannadsabah93-ctrl.github.io/amaar/', 'قسم الزيوت - الآليات')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/amaar/', 'قسم الزيوت - الآليات')"
                                             class="w-full py-2 px-3 bg-teal-950/60 hover:bg-teal-600 text-teal-300 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-oil-can ml-2 text-teal-400"></i> قسم الزيوت</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
-                                    <button onclick="openSection('https://muhannadsabah93-ctrl.github.io/muhsain/', 'قسم الكاز - الآليات')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/muhsain/', 'قسم الكاز - الآليات')"
                                             class="w-full py-2 px-3 bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-bold rounded-lg border border-slate-600 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-gas-pump ml-2 text-cyan-400"></i> قسم الكاز</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
@@ -248,12 +243,12 @@
 
                                 <!-- Direct Links Buttons for Accounts -->
                                 <div class="mt-auto w-full space-y-2">
-                                    <button onclick="openSection('https://muhannadsabah93-ctrl.github.io/sajjad/', 'التحصيلات المالية - الحسابات')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/sajjad/', 'التحصيلات المالية - الحسابات')"
                                             class="w-full py-2 px-3 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-file-invoice-dollar ml-2"></i> التحصيلات المالية</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
-                                    <button onclick="openSection('https://muhannadsabah93-ctrl.github.io/concareet2026/', 'حساب المتر المكعب للكونكريت')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/concareet2026/', 'حساب المتر المكعب للكونكريت')"
                                             class="w-full py-2 px-3 bg-teal-950/60 hover:bg-teal-600 text-teal-300 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-calculator ml-2 text-teal-400"></i> حساب المتر المكعب</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
@@ -288,7 +283,7 @@
 
                                 <!-- Direct Link Button -->
                                 <div class="mt-auto w-full">
-                                    <button onclick="openSection('https://muhannadsabah93-ctrl.github.io/muhannad/', 'تبويب المختبر')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/muhannad/', 'تبويب المختبر')"
                                             class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-microscope ml-2 text-teal-400"></i> دخول المختبر</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
@@ -331,12 +326,12 @@
 
                                 <!-- Buttons for Warehouses Subsections -->
                                 <div class="mt-auto w-full space-y-2">
-                                    <button onclick="openSection('https://muhannadsabah93-ctrl.github.io/Alqalab/', 'قسم المواد - المخازن')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/Alqalab/', 'قسم المواد - المخازن')"
                                             class="w-full py-2 px-3 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-boxes-stacked ml-2"></i> قسم المواد</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
-                                    <button onclick="openSection('http://muhannadsabah93-ctrl.github.io/storge/', 'مخازن الكمالية')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/storge/', 'مخازن الكمالية')"
                                             class="w-full py-2 px-3 bg-teal-950/60 hover:bg-teal-600 text-teal-300 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-warehouse ml-2 text-teal-400"></i> مخازن الكمالية</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
@@ -375,7 +370,7 @@
 
                                 <!-- Direct Link Button -->
                                 <div class="mt-auto w-full">
-                                    <button onclick="openSection('https://muhannadsabah93-ctrl.github.io/hassan/', 'مواعيد الصب')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/hassan/', 'مواعيد الصب')"
                                             class="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-calendar-days ml-2"></i> جدول مواعيد الصب</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
@@ -410,7 +405,7 @@
 
                                 <!-- Direct Link Button for Attendance -->
                                 <div class="mt-auto w-full">
-                                    <button onclick="openSection('https://muhannadsabah93-ctrl.github.io/saad/', 'قسم الحضور - الموارد البشرية')"
+                                    <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/saad/', 'قسم الحضور - الموارد البشرية')"
                                             class="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-user-check ml-2"></i> سجل الحضور</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
@@ -435,106 +430,25 @@
 
     </div>
 
-    <!-- ==================== عرض القسم المختار بملء الشاشة ==================== -->
-    <div id="sectionView" class="hidden fixed inset-0 z-50 bg-slate-950 flex flex-col w-screen h-screen">
-
-        <!-- شريط علوي صغير مع زر سهم للرجوع -->
-        <div class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-2.5">
-                <button onclick="backToMain()"
-                        title="الرجوع إلى الواجهة الرئيسية"
-                        aria-label="الرجوع إلى الواجهة الرئيسية"
-                        class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-teal-600 text-teal-300 hover:text-white border border-slate-700 hover:border-teal-500 flex items-center justify-center transition-all shadow-sm">
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </button>
-                <span class="inline-block w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                <h2 id="sectionTitle" class="text-xs sm:text-sm font-bold text-slate-100 truncate">اسم القسم</h2>
-            </div>
-
-            <a id="externalSectionLink"
-               href="#"
-               target="_blank"
-               rel="noopener noreferrer"
-               title="فتح في نافذة جديدة"
-               class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300 rounded-md border border-slate-700 transition-colors flex items-center gap-1">
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-teal-400"></i>
-                <span class="hidden sm:inline">نافذة مستقلة</span>
-            </a>
-        </div>
-
-        <!-- مساحة عرض القسم بالكامل -->
-        <div class="relative flex-grow w-full h-full bg-slate-950">
-            <!-- مؤشر التحميل -->
-            <div id="sectionLoader" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950 z-10">
-                <div class="w-10 h-10 border-4 border-teal-500/30 border-t-teal-400 rounded-full animate-spin"></div>
-                <span class="mt-3 text-xs text-slate-400 font-bold">جاري تحميل القسم...</span>
-            </div>
-
-            <iframe id="sectionIframe"
-                    class="w-full h-full border-0"
-                    src=""
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    onload="hideSectionLoader()"></iframe>
-        </div>
-    </div>
-
     <!-- JavaScript Logic -->
     <script>
-        const mainDashboard = document.getElementById('mainDashboard');
-        const sectionView = document.getElementById('sectionView');
-        const sectionIframe = document.getElementById('sectionIframe');
-        const sectionTitle = document.getElementById('sectionTitle');
-        const externalSectionLink = document.getElementById('externalSectionLink');
-        const sectionLoader = document.getElementById('sectionLoader');
-
         /**
-         * الدخول إلى قسم محدد وإخفاء الواجهة الرئيسية بالكامل
+         * الانتقال المباشر إلى رابط القسم المختار بدون مشاكل التحميل أو الإطارات
          * @param {string} url - رابط القسم
          * @param {string} title - عنوان القسم
          */
         function openSection(url, title) {
             try {
-                sectionTitle.textContent = title;
-                externalSectionLink.href = url;
-                sectionLoader.style.display = 'flex';
-                sectionIframe.src = url;
-
-                // إخفاء الواجهة الرئيسية بالكامل وإظهار عرض القسم بملء الشاشة
-                mainDashboard.classList.add('hidden');
-                sectionView.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'instant' });
+                if (!url) return;
+                const safeUrl = url.startsWith('http://')
+                    ? url.replace('http://', 'https://')
+                    : url;
+                window.location.assign(safeUrl);
             } catch (error) {
-                console.error('حدث خطأ أثناء فتح القسم:', error);
+                console.error('حدث خطأ أثناء الانتقال إلى القسم (' + title + '):', error);
+                window.location.href = url;
             }
         }
-
-        /**
-         * الرجوع الفوري إلى الواجهة الرئيسية وإظهارها كاملة
-         */
-        function backToMain() {
-            try {
-                sectionView.classList.add('hidden');
-                sectionIframe.src = '';
-                mainDashboard.classList.remove('hidden');
-                window.scrollTo({ top: 0, behavior: 'instant' });
-            } catch (error) {
-                console.error('حدث خطأ أثناء العودة للواجهة الرئيسية:', error);
-            }
-        }
-
-        /**
-         * إخفاء مؤشر التحميل عند اكتمال تحميل إطار القسم
-         */
-        function hideSectionLoader() {
-            sectionLoader.style.display = 'none';
-        }
-
-        // دعم زر Escape للعودة إلى الواجهة الرئيسية عند فتح قسم
-        document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && !sectionView.classList.contains('hidden')) {
-                backToMain();
-            }
-        });
     </script>
 </body>
 </html>
