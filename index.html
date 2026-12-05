@@ -13,6 +13,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+        // إعداد ألوان وخطوط الهوية البصرية للمعمل
         tailwind.config = {
             theme: {
                 extend: {
@@ -36,6 +37,7 @@
         }
     </script>
     <style>
+        /* تنسيق الصفحة الأساسي والوضع الليلي المتدرج */
         body {
             font-family: 'Cairo', 'Tajawal', sans-serif;
             background: radial-gradient(circle at center, #0f172a 0%, #070a12 100%);
@@ -44,7 +46,7 @@
             overflow-x: hidden;
         }
 
-        /* Outer Hexagon Outline & Glassmorphism Container */
+        /* الإطار السداسي الخارجي الزجاجي للوحة التحكم */
         .hex-outer-container {
             position: relative;
             background: rgba(15, 23, 42, 0.75);
@@ -57,6 +59,7 @@
             max-width: 1050px;
         }
 
+        /* استجابة الإطار السداسي للشاشات الصغيرة والموبايل */
         @media (max-width: 768px) {
             .hex-outer-container {
                 clip-path: none;
@@ -65,7 +68,7 @@
             }
         }
 
-        /* Top Hex Badge Emblem */
+        /* شارة الشعار السداسية العلوية */
         .hex-logo-badge {
             width: 150px;
             height: 160px;
@@ -83,6 +86,7 @@
             z-index: 20;
         }
 
+        /* المحتوى الداخلي لشارة الشعار السداسية */
         .hex-logo-inner {
             width: 130px;
             height: 140px;
@@ -97,7 +101,7 @@
             padding: 4px;
         }
 
-        /* Dark Window Card Styling */
+        /* بطاقة النوافذ الخاصة بكل قسم */
         .window-card {
             background: rgba(30, 41, 59, 0.65);
             border: 1.5px solid #334155;
@@ -110,12 +114,14 @@
             backdrop-filter: blur(10px);
         }
 
+        /* تأثير التحويم على البطاقات */
         .window-card:hover {
             transform: translateY(-6px);
             border-color: #14b8a6;
             box-shadow: 0 0 25px rgba(20, 184, 166, 0.25);
         }
 
+        /* شريط عنوان النافذة العلوي داخل كل بطاقة */
         .window-header {
             background: rgba(15, 23, 42, 0.85);
             border-bottom: 1px solid #334155;
@@ -126,13 +132,14 @@
             gap: 6px;
         }
 
+        /* نقاط التحكم الشكلية في شريط النافذة */
         .dot {
             width: 10px;
             height: 10px;
             border-radius: 50%;
         }
 
-        /* Custom Card Illustration Box */
+        /* حاوية الرسوم التوضيحية داخل البطاقات */
         .card-illustration {
             height: 120px;
             width: 100%;
@@ -141,15 +148,31 @@
             justify-content: center;
             padding: 10px;
         }
+
+        /* تأثير توهج خفيف لزر القلم السريع في الزاوية العلوية اليسرى */
+        .quick-note-btn:hover {
+            box-shadow: 0 0 22px rgba(20, 184, 166, 0.45);
+        }
     </style>
 </head>
 <body class="flex flex-col min-h-screen justify-between">
+
+    <!-- زر القلم السريع في الجهة العليا اليسرى للوصول إلى Sabah Note -->
+    <button
+        type="button"
+        onclick="openSection('https://muhannadsabah93-ctrl.github.io/sabah-note/', 'الملاحظات')"
+        title="الملاحظات - Sabah Note"
+        aria-label="الملاحظات - Sabah Note"
+        class="quick-note-btn fixed top-4 left-4 z-50 w-12 h-12 flex items-center justify-center bg-slate-900/85 hover:bg-teal-600 text-teal-300 hover:text-white border border-teal-500/40 hover:border-teal-400 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+    >
+        <i class="fa-solid fa-pen text-lg"></i>
+    </button>
 
     <!-- ==================== الواجهة الرئيسية ==================== -->
     <div id="mainDashboard" class="flex flex-col flex-grow justify-between py-6 px-4">
 
         <!-- Header Section -->
-        <header class="text-center mb-6">
+        <header class="text-center mb-6 pt-6 md:pt-2">
             <h1 class="text-3xl md:text-5xl font-black text-white tracking-wide drop-shadow-[0_2px_10px_rgba(20,184,166,0.3)]">
                 معمل القالب للكونكريت
             </h1>
@@ -446,7 +469,11 @@
                 window.location.assign(safeUrl);
             } catch (error) {
                 console.error('حدث خطأ أثناء الانتقال إلى القسم (' + title + '):', error);
-                window.location.href = url;
+                try {
+                    window.location.href = url;
+                } catch (fallbackError) {
+                    console.error('تعذر إتمام الانتقال البديل:', fallbackError);
+                }
             }
         }
     </script>
