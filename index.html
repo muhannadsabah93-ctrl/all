@@ -24,7 +24,6 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        // إعداد ألوان وخطوط الهوية البصرية للمعمل
         tailwind.config = {
             theme: {
                 extend: {
@@ -48,29 +47,167 @@
         }
     </script>
     <style>
-        /* تنسيق الصفحة الأساسي والوضع الليلي المتدرج */
+        /* تنسيق الصفحة الأساسي */
         body {
             font-family: 'Cairo', 'Tajawal', sans-serif;
-            background: radial-gradient(circle at center, #0f172a 0%, #070a12 100%);
             color: #f8fafc;
             min-height: 100vh;
             overflow-x: hidden;
+            transition: background 1.4s ease, color 0.8s ease;
+            position: relative;
         }
 
-        /* الإطار السداسي الخارجي الزجاجي للوحة التحكم */
+        /* ==================== خلفيات السماء حسب الوقت والطقس ==================== */
+        /* نهار صافي - سمائي مشرق */
+        body.sky-day-clear {
+            background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 40%, #bae6fd 80%, #e0f2fe 100%);
+            color: #0f172a;
+        }
+        /* شروق / غروب صافي */
+        body.sky-twilight-clear {
+            background: linear-gradient(180deg, #1e3a8a 0%, #7c3aed 38%, #f97316 78%, #fdba74 100%);
+            color: #f8fafc;
+        }
+        /* ليل صافي - مظلم جداً مع نجوم */
+        body.sky-night-clear {
+            background: linear-gradient(180deg, #020617 0%, #060d24 45%, #0f172a 100%);
+            color: #f8fafc;
+        }
+        /* نهار غائم */
+        body.sky-day-cloudy {
+            background: linear-gradient(180deg, #64748b 0%, #94a3b8 50%, #cbd5e1 100%);
+            color: #0f172a;
+        }
+        /* ليل غائم */
+        body.sky-night-cloudy {
+            background: linear-gradient(180deg, #090d16 0%, #1e293b 60%, #334155 100%);
+            color: #f8fafc;
+        }
+        /* نهار ممطر */
+        body.sky-day-rain {
+            background: linear-gradient(180deg, #334155 0%, #475569 50%, #64748b 100%);
+            color: #f8fafc;
+        }
+        /* ليل ممطر */
+        body.sky-night-rain {
+            background: linear-gradient(180deg, #030712 0%, #0f172a 55%, #1e293b 100%);
+            color: #f8fafc;
+        }
+        /* عاصفة رعدية (نهار أو ليل) */
+        body.sky-thunder {
+            background: linear-gradient(180deg, #090418 0%, #1e1b4b 50%, #312e81 100%);
+            color: #f8fafc;
+        }
+
+        /* حاوية التأثيرات الجوية الخلفية */
+        #weatherBgEffects {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        /* نجوم الليل */
+        .star-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: #ffffff;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+
+        /* الشمس / القمر المتحرك من اليمين إلى اليسار */
+        #celestialBody {
+            position: fixed;
+            top: 24px;
+            right: 8%;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transition: right 1.5s ease, top 1.5s ease, opacity 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sun-orb {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fef9c3 0%, #facc15 55%, #f59e0b 100%);
+            box-shadow: 0 0 40px rgba(253, 224, 71, 0.9), 0 0 90px rgba(245, 158, 11, 0.55);
+            animation: sunPulse 4s ease-in-out infinite;
+        }
+
+        .moon-orb {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #e2e8f0 65%, #94a3b8 100%);
+            box-shadow: 0 0 28px rgba(226, 232, 240, 0.65), 0 0 65px rgba(148, 163, 184, 0.3);
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.06); filter: brightness(1.12); }
+        }
+
+        /* قطرات المطر */
+        .rain-drop {
+            position: absolute;
+            top: -30px;
+            width: 2px;
+            height: 24px;
+            background: linear-gradient(to bottom, rgba(186, 230, 253, 0), rgba(186, 230, 253, 0.85));
+            border-radius: 999px;
+            animation: rainFall linear infinite;
+        }
+
+        @keyframes rainFall {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            15% { opacity: 0.95; }
+            100% { transform: translateY(108vh) translateX(-40px); opacity: 0.25; }
+        }
+
+        /* ومضة البرق */
+        #lightningFlash {
+            position: fixed;
+            inset: 0;
+            background: rgba(224, 242, 254, 0);
+            pointer-events: none;
+            z-index: 2;
+        }
+        #lightningFlash.flash-active {
+            animation: lightningBlink 0.6s ease-out;
+        }
+        @keyframes lightningBlink {
+            0% { background: rgba(224, 242, 254, 0.5); }
+            25% { background: rgba(224, 242, 254, 0.05); }
+            45% { background: rgba(224, 242, 254, 0.4); }
+            100% { background: rgba(224, 242, 254, 0); }
+        }
+
+        /* ==================== الإطار السداسي والبطاقات الشفافة ==================== */
         .hex-outer-container {
             position: relative;
-            background: rgba(15, 23, 42, 0.75);
-            backdrop-filter: blur(16px);
-            border: 3px solid #334155;
-            box-shadow: 0 0 35px rgba(13, 148, 136, 0.15), inset 0 0 20px rgba(0, 0, 0, 0.5);
+            background: rgba(15, 23, 42, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
             clip-path: polygon(50% 0%, 100% 12%, 100% 88%, 50% 100%, 0% 88%, 0% 12%);
             padding: 100px 40px 60px 40px;
             margin: auto;
             max-width: 1050px;
+            transition: background 0.8s ease, border-color 0.8s ease;
         }
 
-        /* استجابة الإطار السداسي للشاشات الصغيرة والموبايل */
         @media (max-width: 768px) {
             .hex-outer-container {
                 clip-path: none;
@@ -79,11 +216,11 @@
             }
         }
 
-        /* شارة الشعار السداسية العلوية */
         .hex-logo-badge {
             width: 150px;
             height: 160px;
-            background: #0f172a;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(12px);
             clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
             border: 3px solid #14b8a6;
             display: flex;
@@ -97,11 +234,10 @@
             z-index: 20;
         }
 
-        /* المحتوى الداخلي لشارة الشعار السداسية */
         .hex-logo-inner {
             width: 130px;
             height: 140px;
-            background: linear-gradient(135deg, #1e293b 0%, #0b1120 100%);
+            background: rgba(15, 23, 42, 0.7);
             clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
             display: flex;
             flex-direction: column;
@@ -112,30 +248,63 @@
             padding: 4px;
         }
 
-        /* بطاقة النوافذ الخاصة بكل قسم */
+        /* بطاقة التبويب الشفافة */
         .window-card {
-            background: rgba(30, 41, 59, 0.65);
-            border: 1.5px solid #334155;
+            background: rgba(15, 23, 42, 0.32);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
             border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
         }
 
-        /* تأثير التحويم على البطاقات */
+        /* مظهر شفاف فاتح قليلاً في النهار الصافي / الغائم لسهولة القراءة */
+        body.sky-day-clear .window-card,
+        body.sky-day-cloudy .window-card {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: rgba(255, 255, 255, 0.55);
+        }
+        body.sky-day-clear .window-header,
+        body.sky-day-cloudy .window-header {
+            background: rgba(255, 255, 255, 0.32);
+            border-bottom-color: rgba(255, 255, 255, 0.45);
+        }
+        body.sky-day-clear .card-title,
+        body.sky-day-cloudy .card-title {
+            color: #0f172a;
+        }
+        body.sky-day-clear .card-desc,
+        body.sky-day-cloudy .card-desc {
+            color: #1e293b;
+        }
+        body.sky-day-clear .hex-outer-container,
+        body.sky-day-cloudy .hex-outer-container {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        body.sky-day-clear .header-title,
+        body.sky-day-cloudy .header-title {
+            color: #0f172a;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.6);
+        }
+        body.sky-day-clear .header-subtitle,
+        body.sky-day-cloudy .header-subtitle {
+            color: #1e293b;
+        }
+
         .window-card:hover {
             transform: translateY(-6px);
             border-color: #14b8a6;
-            box-shadow: 0 0 25px rgba(20, 184, 166, 0.25);
+            box-shadow: 0 0 25px rgba(20, 184, 166, 0.35);
         }
 
-        /* شريط عنوان النافذة العلوي داخل كل بطاقة */
         .window-header {
-            background: rgba(15, 23, 42, 0.85);
-            border-bottom: 1px solid #334155;
+            background: rgba(15, 23, 42, 0.38);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
             padding: 8px 12px;
             display: flex;
             align-items: center;
@@ -143,14 +312,12 @@
             gap: 6px;
         }
 
-        /* نقاط التحكم الشكلية في شريط النافذة */
         .dot {
             width: 10px;
             height: 10px;
             border-radius: 50%;
         }
 
-        /* حاوية الرسوم التوضيحية داخل البطاقات */
         .card-illustration {
             height: 120px;
             width: 100%;
@@ -160,13 +327,55 @@
             padding: 10px;
         }
 
-        /* تأثير توهج خفيف لزر القلم السريع في الزاوية العلوية اليسرى */
         .quick-note-btn:hover {
             box-shadow: 0 0 22px rgba(20, 184, 166, 0.45);
         }
     </style>
 </head>
-<body class="flex flex-col min-h-screen justify-between">
+<body class="flex flex-col min-h-screen justify-between sky-day-clear">
+
+    <!-- خلفية الطقس التفاعلية (نجوم، مطر، برق) -->
+    <div id="weatherBgEffects"></div>
+    <div id="lightningFlash"></div>
+
+    <!-- الشمس / القمر المتحرك من اليمين إلى اليسار حسب الوقت -->
+    <div id="celestialBody" aria-hidden="true">
+        <div id="celestialOrb" class="sun-orb"></div>
+    </div>
+
+    <!-- ودجت الطقس في الأعلى جهة اليمين بخط واضح -->
+    <aside
+        id="weatherWidget"
+        class="fixed top-4 right-4 z-50 bg-slate-900/70 border border-white/25 rounded-2xl shadow-xl backdrop-blur-md px-3.5 py-2.5 md:px-4 md:py-3 text-right max-w-[270px] sm:max-w-xs text-white"
+        aria-label="حالة الطقس الآن"
+    >
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-slate-800/70 border border-white/15 flex items-center justify-center shrink-0">
+                <i id="weatherIcon" class="fa-solid fa-sun text-amber-400 text-2xl"></i>
+            </div>
+            <div>
+                <div class="flex items-baseline gap-2">
+                    <span id="currentTemp" class="text-2xl md:text-3xl font-black text-white leading-none">--°</span>
+                    <span id="weatherStatus" class="text-xs md:text-sm font-bold text-teal-300">جاري التحميل...</span>
+                </div>
+                <div class="text-[11px] text-slate-200 font-bold mt-1 flex items-center gap-2">
+                    <span><i class="fa-solid fa-arrow-up text-amber-400 ml-0.5"></i><span id="maxTemp">--°</span></span>
+                    <span class="text-slate-500">|</span>
+                    <span><i class="fa-solid fa-arrow-down text-sky-400 ml-0.5"></i><span id="minTemp">--°</span></span>
+                </div>
+            </div>
+        </div>
+        <div class="mt-2 pt-2 border-t border-white/15 flex items-center justify-between gap-3 text-[11px] md:text-xs font-bold text-slate-100">
+            <span title="سرعة الرياح">
+                <i class="fa-solid fa-wind text-cyan-300 ml-1"></i>
+                <span id="windSpeed">--</span> كم/س
+            </span>
+            <span title="هطول الأمطار">
+                <i class="fa-solid fa-cloud-rain text-sky-300 ml-1"></i>
+                <span id="rainAmount">--</span> ملم
+            </span>
+        </div>
+    </aside>
 
     <!-- زر القلم السريع في الجهة العليا اليسرى للوصول إلى Sabah Note -->
     <button
@@ -174,20 +383,20 @@
         onclick="openSection('https://muhannadsabah93-ctrl.github.io/sabah-note/', 'الملاحظات')"
         title="الملاحظات - Sabah Note"
         aria-label="الملاحظات - Sabah Note"
-        class="quick-note-btn fixed top-4 left-4 z-50 w-12 h-12 flex items-center justify-center bg-slate-900/85 hover:bg-teal-600 text-teal-300 hover:text-white border border-teal-500/40 hover:border-teal-400 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+        class="quick-note-btn fixed top-4 left-4 z-50 w-12 h-12 flex items-center justify-center bg-slate-900/70 hover:bg-teal-600 text-teal-300 hover:text-white border border-white/25 hover:border-teal-400 rounded-full shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
     >
         <i class="fa-solid fa-pen text-lg"></i>
     </button>
 
     <!-- ==================== الواجهة الرئيسية ==================== -->
-    <div id="mainDashboard" class="flex flex-col flex-grow justify-between py-6 px-4">
+    <div id="mainDashboard" class="relative z-10 flex flex-col flex-grow justify-between py-6 px-4">
 
         <!-- Header Section -->
-        <header class="text-center mb-6 pt-6 md:pt-2">
-            <h1 class="text-3xl md:text-5xl font-black text-white tracking-wide drop-shadow-[0_2px_10px_rgba(20,184,166,0.3)]">
+        <header class="text-center mb-6 pt-28 md:pt-14">
+            <h1 class="header-title text-3xl md:text-5xl font-black text-white tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.25)]">
                 معمل القالب للكونكريت
             </h1>
-            <p class="text-slate-400 font-medium text-sm md:text-base mt-2">نظام الإدارة الإلكتروني الموحد والتحكم المركزية</p>
+            <p class="header-subtitle text-slate-200 font-bold text-sm md:text-base mt-2">نظام الإدارة الإلكتروني الموحد والتحكم المركزية</p>
         </header>
 
         <!-- Main Container -->
@@ -211,14 +420,13 @@
                         <!-- CARD 1: الآليات -->
                         <div class="window-card">
                             <div class="window-header">
-                                <span class="dot bg-red-500/80"></span>
-                                <span class="dot bg-amber-500/80"></span>
-                                <span class="dot bg-emerald-500/80"></span>
+                                <span class="dot bg-red-500/85"></span>
+                                <span class="dot bg-amber-500/85"></span>
+                                <span class="dot bg-emerald-500/85"></span>
                             </div>
                             <div class="p-4 flex flex-col items-center flex-grow text-center">
-                                <h2 class="text-2xl font-black text-white mb-1 tracking-wide">الآليات</h2>
+                                <h2 class="card-title text-2xl font-black text-white mb-1 tracking-wide">الآليات</h2>
 
-                                <!-- SVG Illustration -->
                                 <div class="card-illustration">
                                     <svg width="120" height="90" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <circle cx="45" cy="45" r="22" stroke="#14b8a6" stroke-width="3" stroke-dasharray="6 4" />
@@ -230,22 +438,21 @@
                                     </svg>
                                 </div>
 
-                                <p class="text-xs text-slate-400 mb-4">إدارة وتتبع الآليات والمكائن والمحروقات</p>
+                                <p class="card-desc text-xs text-slate-300 font-semibold mb-4">إدارة وتتبع الآليات والمكائن والمحروقات</p>
 
-                                <!-- Buttons for Section URLs -->
                                 <div class="mt-auto w-full space-y-2">
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/amaar/', 'قسم الزيوت - الآليات')"
-                                            class="w-full py-2 px-3 bg-teal-950/60 hover:bg-teal-600 text-teal-300 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
+                                            class="w-full py-2 px-3 bg-teal-950/70 hover:bg-teal-600 text-teal-200 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-oil-can ml-2 text-teal-400"></i> قسم الزيوت</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/muhsain/', 'قسم الكاز - الآليات')"
-                                            class="w-full py-2 px-3 bg-slate-800/80 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-bold rounded-lg border border-slate-600 transition-all flex items-center justify-between">
+                                            class="w-full py-2 px-3 bg-slate-800/80 hover:bg-slate-700 text-slate-100 hover:text-white text-xs font-bold rounded-lg border border-slate-500/60 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-gas-pump ml-2 text-cyan-400"></i> قسم الكاز</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/AMAAR-muhsain/', 'دليل الآليات - الآليات')"
-                                            class="w-full py-2 px-3 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
+                                            class="w-full py-2 px-3 bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-book-open ml-2"></i> دليل الآليات</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
@@ -256,14 +463,13 @@
                         <!-- CARD 2: الحسابات -->
                         <div class="window-card">
                             <div class="window-header">
-                                <span class="dot bg-red-500/80"></span>
-                                <span class="dot bg-amber-500/80"></span>
-                                <span class="dot bg-emerald-500/80"></span>
+                                <span class="dot bg-red-500/85"></span>
+                                <span class="dot bg-amber-500/85"></span>
+                                <span class="dot bg-emerald-500/85"></span>
                             </div>
                             <div class="p-4 flex flex-col items-center flex-grow text-center">
-                                <h2 class="text-2xl font-black text-white mb-1 tracking-wide">الحسابات</h2>
+                                <h2 class="card-title text-2xl font-black text-white mb-1 tracking-wide">الحسابات</h2>
 
-                                <!-- SVG Illustration -->
                                 <div class="card-illustration">
                                     <svg width="120" height="90" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect x="35" y="15" width="50" height="70" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="2" />
@@ -276,17 +482,16 @@
                                     </svg>
                                 </div>
 
-                                <p class="text-xs text-slate-400 mb-4">إدارة التحصيلات المالية والدفعات والميزانية</p>
+                                <p class="card-desc text-xs text-slate-300 font-semibold mb-4">إدارة التحصيلات المالية والدفعات والميزانية</p>
 
-                                <!-- Direct Links Buttons for Accounts -->
                                 <div class="mt-auto w-full space-y-2">
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/sajjad/', 'التحصيلات المالية - الحسابات')"
-                                            class="w-full py-2 px-3 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
+                                            class="w-full py-2 px-3 bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-file-invoice-dollar ml-2"></i> التحصيلات المالية</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/concareet2026/', 'حساب المتر المكعب للكونكريت')"
-                                            class="w-full py-2 px-3 bg-teal-950/60 hover:bg-teal-600 text-teal-300 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
+                                            class="w-full py-2 px-3 bg-teal-950/70 hover:bg-teal-600 text-teal-200 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-calculator ml-2 text-teal-400"></i> حساب المتر المكعب</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
@@ -297,14 +502,13 @@
                         <!-- CARD 3: المختبر -->
                         <div class="window-card">
                             <div class="window-header">
-                                <span class="dot bg-red-500/80"></span>
-                                <span class="dot bg-amber-500/80"></span>
-                                <span class="dot bg-emerald-500/80"></span>
+                                <span class="dot bg-red-500/85"></span>
+                                <span class="dot bg-amber-500/85"></span>
+                                <span class="dot bg-emerald-500/85"></span>
                             </div>
                             <div class="p-4 flex flex-col items-center flex-grow text-center">
-                                <h2 class="text-2xl font-black text-white mb-1 tracking-wide">المختبر</h2>
+                                <h2 class="card-title text-2xl font-black text-white mb-1 tracking-wide">المختبر</h2>
 
-                                <!-- SVG Illustration -->
                                 <div class="card-illustration">
                                     <svg width="120" height="90" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M40 85 H80 M60 85 V65 M60 65 L45 35 V20 H65 V35 Z" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round" />
@@ -316,12 +520,11 @@
                                     </svg>
                                 </div>
 
-                                <p class="text-xs text-slate-400 mb-4">اختبارات الفحص الخرساني والجودة</p>
+                                <p class="card-desc text-xs text-slate-300 font-semibold mb-4">اختبارات الفحص الخرساني والجودة</p>
 
-                                <!-- Direct Link Button -->
                                 <div class="mt-auto w-full">
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/muhannad/', 'تبويب المختبر')"
-                                            class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-600 transition-all flex items-center justify-between">
+                                            class="w-full py-2.5 px-4 bg-slate-800/85 hover:bg-slate-700 text-slate-100 text-xs font-bold rounded-lg border border-slate-500/60 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-microscope ml-2 text-teal-400"></i> دخول المختبر</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
@@ -337,14 +540,13 @@
                         <!-- CARD 4: المخازن -->
                         <div class="window-card">
                             <div class="window-header">
-                                <span class="dot bg-red-500/80"></span>
-                                <span class="dot bg-amber-500/80"></span>
-                                <span class="dot bg-emerald-500/80"></span>
+                                <span class="dot bg-red-500/85"></span>
+                                <span class="dot bg-amber-500/85"></span>
+                                <span class="dot bg-emerald-500/85"></span>
                             </div>
                             <div class="p-4 flex flex-col items-center flex-grow text-center">
-                                <h2 class="text-2xl font-black text-white mb-1 tracking-wide">المخازن</h2>
+                                <h2 class="card-title text-2xl font-black text-white mb-1 tracking-wide">المخازن</h2>
 
-                                <!-- SVG Illustration -->
                                 <div class="card-illustration">
                                     <svg width="130" height="90" viewBox="0 0 130 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect x="15" y="55" width="35" height="25" rx="3" fill="#0f766e" />
@@ -359,17 +561,16 @@
                                     </svg>
                                 </div>
 
-                                <p class="text-xs text-slate-400 mb-4">إدارة المخزون والمواد الأولية ومخازن الكمالية</p>
+                                <p class="card-desc text-xs text-slate-300 font-semibold mb-4">إدارة المخزون والمواد الأولية ومخازن الكمالية</p>
 
-                                <!-- Buttons for Warehouses Subsections -->
                                 <div class="mt-auto w-full space-y-2">
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/Alqalab/', 'قسم المواد - المخازن')"
-                                            class="w-full py-2 px-3 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
+                                            class="w-full py-2 px-3 bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-boxes-stacked ml-2"></i> قسم المواد</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/storge/', 'مخازن الكمالية')"
-                                            class="w-full py-2 px-3 bg-teal-950/60 hover:bg-teal-600 text-teal-300 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
+                                            class="w-full py-2 px-3 bg-teal-950/70 hover:bg-teal-600 text-teal-200 hover:text-white text-xs font-bold rounded-lg border border-teal-500/40 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-warehouse ml-2 text-teal-400"></i> مخازن الكمالية</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
@@ -380,14 +581,13 @@
                         <!-- CARD 5: مواعيد الصب -->
                         <div class="window-card">
                             <div class="window-header">
-                                <span class="dot bg-red-500/80"></span>
-                                <span class="dot bg-amber-500/80"></span>
-                                <span class="dot bg-emerald-500/80"></span>
+                                <span class="dot bg-red-500/85"></span>
+                                <span class="dot bg-amber-500/85"></span>
+                                <span class="dot bg-emerald-500/85"></span>
                             </div>
                             <div class="p-4 flex flex-col items-center flex-grow text-center">
-                                <h2 class="text-2xl font-black text-white mb-1 tracking-wide">مواعيد الصب</h2>
+                                <h2 class="card-title text-2xl font-black text-white mb-1 tracking-wide">مواعيد الصب</h2>
 
-                                <!-- SVG Illustration -->
                                 <div class="card-illustration">
                                     <svg width="130" height="90" viewBox="0 0 130 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <rect x="25" y="20" width="80" height="70" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
@@ -403,12 +603,11 @@
                                     </svg>
                                 </div>
 
-                                <p class="text-xs text-slate-400 mb-4">تنظيم وجدولة مواعيد وخطط عمليات الصب</p>
+                                <p class="card-desc text-xs text-slate-300 font-semibold mb-4">تنظيم وجدولة مواعيد وخطط عمليات الصب</p>
 
-                                <!-- Direct Link Button -->
                                 <div class="mt-auto w-full">
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/hassan/', 'مواعيد الصب')"
-                                            class="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
+                                            class="w-full py-2.5 px-4 bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-calendar-days ml-2"></i> جدول مواعيد الصب</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
@@ -419,14 +618,13 @@
                         <!-- CARD 6: الموارد البشرية -->
                         <div class="window-card">
                             <div class="window-header">
-                                <span class="dot bg-red-500/80"></span>
-                                <span class="dot bg-amber-500/80"></span>
-                                <span class="dot bg-emerald-500/80"></span>
+                                <span class="dot bg-red-500/85"></span>
+                                <span class="dot bg-amber-500/85"></span>
+                                <span class="dot bg-emerald-500/85"></span>
                             </div>
                             <div class="p-4 flex flex-col items-center flex-grow text-center">
-                                <h2 class="text-2xl font-black text-white mb-1 tracking-wide">الموارد البشرية</h2>
+                                <h2 class="card-title text-2xl font-black text-white mb-1 tracking-wide">الموارد البشرية</h2>
 
-                                <!-- SVG Illustration -->
                                 <div class="card-illustration">
                                     <svg width="120" height="90" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <circle cx="60" cy="35" r="14" fill="#0f766e" stroke="#14b8a6" stroke-width="2"/>
@@ -438,12 +636,11 @@
                                     </svg>
                                 </div>
 
-                                <p class="text-xs text-slate-400 mb-4">إدارة شؤون العاملين وسجلات الحضور والدوام</p>
+                                <p class="card-desc text-xs text-slate-300 font-semibold mb-4">إدارة شؤون العاملين وسجلات الحضور والدوام</p>
 
-                                <!-- Direct Link Button for Attendance -->
                                 <div class="mt-auto w-full">
                                     <button type="button" onclick="openSection('https://muhannadsabah93-ctrl.github.io/saad/', 'قسم الحضور - الموارد البشرية')"
-                                            class="w-full py-2.5 px-4 bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
+                                            class="w-full py-2.5 px-4 bg-teal-600/90 hover:bg-teal-500 text-white text-xs font-bold rounded-lg shadow-lg shadow-teal-900/30 transition-all flex items-center justify-between">
                                         <span><i class="fa-solid fa-user-check ml-2"></i> سجل الحضور</span>
                                         <i class="fa-solid fa-arrow-left text-[10px]"></i>
                                     </button>
@@ -458,8 +655,8 @@
         </main>
 
         <!-- Footer Section with Designer Name -->
-        <footer class="text-center text-xs md:text-sm text-slate-400 mt-8 py-2">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-slate-900/80 border border-slate-700/60 rounded-full shadow-inner">
+        <footer class="text-center text-xs md:text-sm text-slate-200 mt-8 py-2">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-slate-900/70 border border-white/20 rounded-full shadow-inner backdrop-blur-md">
                 <i class="fa-solid fa-code text-teal-400"></i>
                 <span>مصمم التطبيق: <strong class="text-teal-300 font-bold">مهند صباح</strong></span>
             </div>
@@ -469,11 +666,6 @@
 
     <!-- JavaScript Logic -->
     <script>
-        /**
-         * الانتقال المباشر إلى رابط القسم المختار بدون مشاكل التحميل أو الإطارات
-         * @param {string} url - رابط القسم
-         * @param {string} title - عنوان القسم
-         */
         function openSection(url, title) {
             try {
                 if (!url) return;
@@ -490,6 +682,177 @@
                 }
             }
         }
+
+        // ==================== نظام الطقس والسماء وحركة الشمس ====================
+        const KARBALA_LAT = 32.6160;
+        const KARBALA_LON = 44.0249;
+        let lightningTimer = null;
+
+        /**
+         * تحريك الشمس (أو القمر ليلاً) في الأعلى من اليمين إلى اليسار حسب الوقت
+         */
+        function updateSunPosition() {
+            const bodyEl = document.getElementById('celestialBody');
+            const orbEl = document.getElementById('celestialOrb');
+            if (!bodyEl || !orbEl) return;
+
+            const now = new Date();
+            const hourDecimal = now.getHours() + now.getMinutes() / 60;
+            const sunrise = 6;
+            const sunset = 18;
+
+            if (hourDecimal >= sunrise && hourDecimal <= sunset) {
+                const progress = (hourDecimal - sunrise) / (sunset - sunrise);
+                const rightPercent = 5 + progress * 80;
+                const arcTop = 18 + Math.pow((progress - 0.5) * 2, 2) * 58;
+                bodyEl.style.right = rightPercent + '%';
+                bodyEl.style.top = arcTop + 'px';
+                orbEl.className = 'sun-orb';
+            } else {
+                const nightProgress = hourDecimal > sunset
+                    ? (hourDecimal - sunset) / 12
+                    : (hourDecimal + (24 - sunset)) / 12;
+                const rightPercent = 10 + nightProgress * 75;
+                const arcTop = 22 + Math.pow((nightProgress - 0.5) * 2, 2) * 40;
+                bodyEl.style.right = rightPercent + '%';
+                bodyEl.style.top = arcTop + 'px';
+                orbEl.className = 'moon-orb';
+            }
+        }
+
+        function spawnRain(container, count) {
+            for (let i = 0; i < count; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'rain-drop';
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.animationDuration = (0.55 + Math.random() * 0.45) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                drop.style.opacity = (0.3 + Math.random() * 0.55).toFixed(2);
+                container.appendChild(drop);
+            }
+        }
+
+        function spawnStars(container, count) {
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-dot';
+                const size = 1.2 + Math.random() * 2.2;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.top = Math.random() * 65 + 'vh';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.animationDuration = (2 + Math.random() * 3.5) + 's';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        /**
+         * تطبيق شكل السماء والتأثيرات حسب الوقت (نهار/شروق-غروب/ليل) وحالة الطقس
+         */
+        function applyWeatherEffects(mode) {
+            const effects = document.getElementById('weatherBgEffects');
+            const flash = document.getElementById('lightningFlash');
+            if (!effects) return;
+
+            effects.innerHTML = '';
+            if (lightningTimer) {
+                clearInterval(lightningTimer);
+                lightningTimer = null;
+            }
+
+            const body = document.body;
+            body.classList.remove(
+                'sky-day-clear',
+                'sky-twilight-clear',
+                'sky-night-clear',
+                'sky-day-cloudy',
+                'sky-night-cloudy',
+                'sky-day-rain',
+                'sky-night-rain',
+                'sky-thunder'
+            );
+
+            const hour = new Date().getHours();
+            const isDay = hour >= 7 && hour < 17;
+            const isTwilight = (hour >= 5 && hour < 7) || (hour >= 17 && hour < 19);
+
+            if (mode === 'thunder') {
+                body.classList.add('sky-thunder');
+                spawnRain(effects, 90);
+                if (flash) {
+                    lightningTimer = setInterval(() => {
+                        flash.classList.remove('flash-active');
+                        void flash.offsetWidth;
+                        flash.classList.add('flash-active');
+                    }, 5200);
+                }
+            } else if (mode === 'rain') {
+                body.classList.add(isDay ? 'sky-day-rain' : 'sky-night-rain');
+                spawnRain(effects, 70);
+            } else if (mode === 'cloudy') {
+                body.classList.add(isDay ? 'sky-day-cloudy' : 'sky-night-cloudy');
+            } else {
+                if (isDay) {
+                    body.classList.add('sky-day-clear');
+                } else if (isTwilight) {
+                    body.classList.add('sky-twilight-clear');
+                } else {
+                    body.classList.add('sky-night-clear');
+                    spawnStars(effects, 75);
+                }
+            }
+        }
+
+        function describeWeather(code, isDay) {
+            if ([95, 96, 99].includes(code)) {
+                return { text: 'عاصفة رعدية', icon: 'fa-cloud-bolt text-yellow-300', mode: 'thunder' };
+            }
+            if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) {
+                return { text: 'ممطر', icon: 'fa-cloud-showers-heavy text-sky-300', mode: 'rain' };
+            }
+            if ([1, 2, 3, 45, 48].includes(code)) {
+                return { text: code === 1 ? 'صافي غالباً' : 'غائم', icon: 'fa-cloud text-slate-200', mode: 'cloudy' };
+            }
+            return isDay
+                ? { text: 'صافي ومشمس', icon: 'fa-sun text-amber-400', mode: 'clear' }
+                : { text: 'صافي ليلاً', icon: 'fa-moon text-slate-200', mode: 'clear' };
+        }
+
+        async function fetchWeather() {
+            const url = `https://api.open-meteo.com/v1/forecast?latitude=${KARBALA_LAT}&longitude=${KARBALA_LON}&current=temperature_2m,precipitation,weather_code,wind_speed_10m,is_day&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto`;
+
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('تعذر جلب الطقس');
+                const data = await res.json();
+
+                const current = data.current;
+                const daily = data.daily;
+
+                document.getElementById('currentTemp').textContent = Math.round(current.temperature_2m) + '°';
+                document.getElementById('maxTemp').textContent = Math.round(daily.temperature_2m_max[0]) + '°';
+                document.getElementById('minTemp').textContent = Math.round(daily.temperature_2m_min[0]) + '°';
+                document.getElementById('windSpeed').textContent = Math.round(current.wind_speed_10m);
+                const rainVal = Number(current.precipitation || daily.precipitation_sum[0] || 0).toFixed(1);
+                document.getElementById('rainAmount').textContent = rainVal;
+
+                const info = describeWeather(current.weather_code, current.is_day === 1);
+                document.getElementById('weatherStatus').textContent = info.text;
+                document.getElementById('weatherIcon').className = 'fa-solid ' + info.icon + ' text-2xl';
+
+                applyWeatherEffects(info.mode);
+            } catch (err) {
+                console.error('Weather error:', err);
+                document.getElementById('weatherStatus').textContent = 'غير متاح';
+                applyWeatherEffects('clear');
+            }
+        }
+
+        updateSunPosition();
+        fetchWeather();
+        setInterval(updateSunPosition, 60 * 1000);
+        setInterval(fetchWeather, 15 * 60 * 1000);
     </script>
 </body>
 </html>
